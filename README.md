@@ -1,56 +1,97 @@
 
 # Mehmet Keleş
 
-**Computer Engineer · Backend & AI Engineering**
+**Computer Engineer | Backend & AI Engineering**
 
-I build reliable backend systems, intelligent applications,
-and cloud-native infrastructure.
+I build backend systems, LLM-powered applications, and
+the cloud-native infrastructure that runs them.
 
-My work focuses on clean architecture, scalability, security,
-automated testing, and long-term maintainability.
+My engineering approach emphasizes reliable architecture,
+reproducible evaluation, automated testing, security,
+and long-term maintainability.
 
-## Engineering Focus
+[Portfolio](https://mehmet-keles-portfolio.vercel.app) ·
+[LinkedIn](https://www.linkedin.com/in/mehmetkeless00/)
 
-- Backend Engineering & Distributed Systems
-- Artificial Intelligence, LLMs & RAG
-- Cloud-Native Architecture & Infrastructure
-- Security, Observability & System Reliability
+## Selected Engineering Projects
 
-## Selected Projects
+### Private LLM Platform
 
-| Project | Description |
+Self-hosted LLM infrastructure combining model serving,
+hybrid retrieval, fine-tuning, and Kubernetes deployment.
+
+- RAG evaluation: 87.5% to 93.8% correct answers
+  across 48 manually reviewed questions.
+- QLoRA extraction experiment on 200 listings:
+  hallucinated values reduced from 45% to 1.4%.
+
+`Python` `FastAPI` `Qdrant` `QLoRA` `Kubernetes`
+
+[Case Study](https://mehmet-keles-portfolio.vercel.app/projects/private-llm-platform) |
+[Source Code](https://github.com/mehmetkeless00/private-llm-platform)
+
+### ApplyPilot AI
+
+An LLM-powered application for resume analysis,
+job matching, and evidence-based recommendations.
+
+- 493 automated tests documented in CI.
+- Evaluation dataset of 550 LLM-labeled CV–job pairs,
+  with Gemini evaluated on a 100-pair sample.
+- Schema-validated AI outputs, deterministic safeguards,
+  row-level security, and resilient billing workflows.
+
+`TypeScript` `Next.js` `Supabase` `Gemini` `Zod`
+
+[Case Study](https://mehmet-keles-portfolio.vercel.app/projects/applypilot-ai) |
+[Source Code](https://github.com/mehmetkeless00/applypilot-ai) |
+[Live Demo](https://applypilot-ai-tawny.vercel.app)
+
+### FitFlow
+
+A bilingual, local-first fitness planning application
+with a deterministic planning engine shared across
+web and mobile development.
+
+- 341 documented unit tests.
+- Versioned local storage and optional cloud synchronization.
+- Shared core architecture and bilingual support.
+
+`Next.js` `React` `React Native` `Supabase` `Vitest`
+
+[Case Study](https://mehmet-keles-portfolio.vercel.app/projects/fitflow) |
+[Source Code](https://github.com/mehmetkeless00/fitai-ai-fitness-planner) |
+[Live Demo](https://fitai-ai-fitness-planner.vercel.app)
+
+## Technical Expertise
+
+| Domain | Technologies |
 | --- | --- |
-| GradPath | Intelligent international education discovery platform |
-| ApplyPilot AI | AI-powered job matching and evaluation platform |
-| Private LLM Platform | Private LLM deployment and infrastructure |
-| LLM Monitor | LLM observability and monitoring |
-| FitAI | AI-powered personalized fitness planning |
+| Backend | Python, FastAPI, TypeScript, Node.js, C#, .NET |
+| AI Engineering | LLMs, RAG, QLoRA, vLLM, Ollama, Qdrant |
+| Data | PostgreSQL, Supabase, Microsoft SQL Server |
+| Infrastructure | Docker, Kubernetes, Helm, Argo CD |
+| Observability | Prometheus, Grafana, Elasticsearch |
+| Quality | GitHub Actions, CI/CD, Vitest, automated testing |
 
-## Technical Stack
+## Experience & Education
 
-**Languages:** Python, TypeScript, C#, Java, SQL
+- Software Engineering Internship — RE/MAX Wise, Lisbon
+- Backend Engineering Internship — Erametric IT Services, Istanbul
+- B.Sc. Computer Engineering — Üsküdar University, 2025
+- Erasmus+ Exchange — Lodz University of Technology, Poland
 
-**Backend:** Node.js, NestJS, ASP.NET Core, REST APIs
+### Research & Infrastructure
 
-**AI & Data:** LLMs, RAG, PostgreSQL, pgvector
+Bachelor's thesis: Kubernetes-Based Infrastructure Automation
+and Monitoring with Argo CD.
 
-**Infrastructure:** Docker, Kubernetes, ArgoCD, CI/CD
+Developed as a team of three, combining GitOps deployment,
+metrics collection, dashboards, and centralized logging.
 
-**Observability:** Prometheus, Grafana, Elasticsearch
+## Current Focus
 
-## Engineering Principles
-
-- Design for reliability and maintainability.
-- Validate assumptions with tests and measurable results.
-- Treat security and observability as core requirements.
-- Prefer simplicity over unnecessary complexity.
-
-## Education
-
-B.Sc. in Computer Engineering — Üsküdar University
-
-Erasmus Exchange — Lodz University of Technology, Poland
-
-## Connect
-
-[Portfolio](https://mehmet-keles-portfolio.vercel.app)
+- Reliable LLM applications and evaluation systems
+- AI infrastructure and model observability
+- Backend architecture and distributed systems
+- Cloud-native security and reliability
