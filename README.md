@@ -1,97 +1,88 @@
-
 # Mehmet Keleş
 
 **Computer Engineer | Backend & AI Engineering**
 
-I build backend systems, LLM-powered applications, and
-the cloud-native infrastructure that runs them.
+I build backend systems, LLM applications, and the infrastructure that runs and monitors them. My recent projects cover security monitoring, LLM observability, and self-hosted model serving. I like results that can be checked, so I publish how I measured them and where they fall short.
 
-My engineering approach emphasizes reliable architecture,
-reproducible evaluation, automated testing, security,
-and long-term maintainability.
-
-[Portfolio](https://mehmet-keles-portfolio.vercel.app) ·
-[LinkedIn](https://www.linkedin.com/in/mehmetkeless00/)
+[Portfolio](https://mehmet-keles-portfolio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/mehmetkeless00/)
 
 ## Selected Engineering Projects
 
-### Private LLM Platform
+### [SentinelAI MDR Lab](https://github.com/mehmetkeless00/sentinelai-mdr-lab)
 
-Self-hosted LLM infrastructure combining model serving,
-hybrid retrieval, fine-tuning, and Kubernetes deployment.
+A security monitoring lab that follows an alert from raw log to closed incident. It normalizes ten log sources, runs detection rules, groups related alerts into incidents, and guides the analyst through triage. All data is synthetic.
 
-- RAG evaluation: 87.5% to 93.8% correct answers
-  across 48 manually reviewed questions.
-- QLoRA extraction experiment on 200 listings:
-  hallucinated values reduced from 45% to 1.4%.
+- 17 YAML detection rules are mapped to MITRE ATT&CK. Each alert shows the evidence that triggered it, and each correlation shows its score.
+- A repeatable evaluation on 52 labeled synthetic cases also reports false positives and the evasive variants the rules miss.
 
-`Python` `FastAPI` `Qdrant` `QLoRA` `Kubernetes`
+**Stack:** Python, FastAPI, PostgreSQL, Next.js, TypeScript, Docker<br>
+**Links:** [Repository](https://github.com/mehmetkeless00/sentinelai-mdr-lab) · [Detection evaluation](https://github.com/mehmetkeless00/sentinelai-mdr-lab/blob/main/docs/EVALUATION.md) · [Threat model](https://github.com/mehmetkeless00/sentinelai-mdr-lab/blob/main/docs/THREAT_MODEL.md)
 
-[Case Study](https://mehmet-keles-portfolio.vercel.app/projects/private-llm-platform) |
-[Source Code](https://github.com/mehmetkeless00/private-llm-platform)
+### [LLM Monitor](https://github.com/mehmetkeless00/llm-monitor)
 
-### ApplyPilot AI
+Self-hosted observability for LLM applications: traces, latency, cost, prompt versions, evaluations, and alerts in one place. Early release (0.1).
 
-An LLM-powered application for resume analysis,
-job matching, and evidence-based recommendations.
+- Accepts OpenTelemetry traces over HTTP/JSON, as well as events from dependency-free TypeScript and Python SDKs.
+- Calculates cost from a versioned price table and marks models without a known price as unpriced instead of guessing.
 
-- 493 automated tests documented in CI.
-- Evaluation dataset of 550 LLM-labeled CV–job pairs,
-  with Gemini evaluated on a 100-pair sample.
-- Schema-validated AI outputs, deterministic safeguards,
-  row-level security, and resilient billing workflows.
+**Stack:** TypeScript, Next.js, PostgreSQL, Python, OpenTelemetry, Docker<br>
+**Links:** [Repository](https://github.com/mehmetkeless00/llm-monitor) · [Architecture](https://github.com/mehmetkeless00/llm-monitor/blob/main/docs/ARCHITECTURE.md) · [Test report](https://github.com/mehmetkeless00/llm-monitor/blob/main/docs/TEST_REPORT.md)
 
-`TypeScript` `Next.js` `Supabase` `Gemini` `Zod`
+### [Private LLM Platform](https://github.com/mehmetkeless00/private-llm-platform)
 
-[Case Study](https://mehmet-keles-portfolio.vercel.app/projects/applypilot-ai) |
-[Source Code](https://github.com/mehmetkeless00/applypilot-ai) |
-[Live Demo](https://applypilot-ai-tawny.vercel.app)
+Runs language models on infrastructure you control, from serving and retrieval to fine-tuning, GitOps deployment, and monitoring. Built on an 8 GB laptop and free Kaggle GPUs.
 
-### FitFlow
+- Benchmarked vLLM on a T4 GPU: AWQ quantization decoded 3.8× faster than FP16 for a single user, with accuracy within 0.5 points on 200 GSM8K questions.
+- Fine-tuned Llama 3.2 3B with QLoRA to extract JSON from property listings. Hallucinated values fell from 45% to 1.4% on 200 held-out listings, scored against rule-based labels.
 
-A bilingual, local-first fitness planning application
-with a deterministic planning engine shared across
-web and mobile development.
+**Stack:** Python, FastAPI, vLLM, Ollama, Qdrant, Kubernetes, Helm, Argo CD, Prometheus, Grafana<br>
+**Links:** [Repository](https://github.com/mehmetkeless00/private-llm-platform) · [Case study](https://mehmet-keles-portfolio.vercel.app/projects/private-llm-platform) · [Demo walkthrough](https://github.com/mehmetkeless00/private-llm-platform/blob/main/DEMO.md)
 
-- 341 documented unit tests.
-- Versioned local storage and optional cloud synchronization.
-- Shared core architecture and bilingual support.
+### [ApplyPilot AI](https://github.com/mehmetkeless00/applypilot-ai)
 
-`Next.js` `React` `React Native` `Supabase` `Vitest`
+Compares a resume with a job posting, explains the gaps, and suggests improvements. Available in English and Turkish.
 
-[Case Study](https://mehmet-keles-portfolio.vercel.app/projects/fitflow) |
-[Source Code](https://github.com/mehmetkeless00/fitai-ai-fitness-planner) |
-[Live Demo](https://fitai-ai-fitness-planner.vercel.app)
+- Validates every model response against a schema, then drops suggestions that add dates, metrics, or names missing from the original resume. Row-level security isolates each user's data.
+- Evaluated matching on 550 pairs of synthetic resumes and real job listings. The labels were generated by an LLM and not reviewed by people, so the scores show agreement with that model.
 
-## Technical Expertise
+A [release candidate](https://github.com/mehmetkeless00/applypilot-ai/pull/1) with stronger usage-quota and billing reliability is open and not yet merged. Its newer matching engine is an offline experiment and is not used in the live app.
 
-| Domain | Technologies |
-| --- | --- |
-| Backend | Python, FastAPI, TypeScript, Node.js, C#, .NET |
-| AI Engineering | LLMs, RAG, QLoRA, vLLM, Ollama, Qdrant |
-| Data | PostgreSQL, Supabase, Microsoft SQL Server |
-| Infrastructure | Docker, Kubernetes, Helm, Argo CD |
-| Observability | Prometheus, Grafana, Elasticsearch |
-| Quality | GitHub Actions, CI/CD, Vitest, automated testing |
+**Stack:** TypeScript, Next.js, Supabase, PostgreSQL, Gemini, Zod, Stripe<br>
+**Links:** [Repository](https://github.com/mehmetkeless00/applypilot-ai) · [Live demo](https://applypilot-ai-tawny.vercel.app) · [Case study](https://mehmet-keles-portfolio.vercel.app/projects/applypilot-ai)
+
+### [FitFlow](https://github.com/mehmetkeless00/fitai-ai-fitness-planner)
+
+Creates a seven-day workout and nutrition plan from a short profile. Targets come from published formulas, not a language model, so the numbers can be traced and reproduced.
+
+- Shares one planning engine with no runtime dependencies between the web app and a React Native app in development.
+- Stores plans on the device first, so the app works without an account. Cloud sync is optional.
+
+**Stack:** JavaScript, Next.js, React Native, Expo, Supabase<br>
+**Links:** [Repository](https://github.com/mehmetkeless00/fitai-ai-fitness-planner) · [Live demo](https://fitai-ai-fitness-planner.vercel.app) · [Case study](https://mehmet-keles-portfolio.vercel.app/projects/fitflow)
+
+## Technical Skills
+
+- **Backend:** Python, FastAPI, TypeScript, Node.js, C#, .NET
+- **AI:** RAG, model evaluation, QLoRA fine-tuning, vLLM, Ollama
+- **Data:** PostgreSQL, Supabase, Microsoft SQL Server, Qdrant
+- **Infrastructure:** Docker, Kubernetes, Helm, Argo CD, GitHub Actions
+- **Observability:** OpenTelemetry, Prometheus, Grafana, Elasticsearch
+- **Security:** detection rules, alert correlation, MITRE ATT&CK, threat modeling
 
 ## Experience & Education
 
-- Software Engineering Internship — RE/MAX Wise, Lisbon
-- Backend Engineering Internship — Erametric IT Services, Istanbul
-- B.Sc. Computer Engineering — Üsküdar University, 2025
-- Erasmus+ Exchange — Lodz University of Technology, Poland
+**Software Engineering Intern (Erasmus+)**, RE/MAX Wise, Lisbon · Jul–Sep 2025<br>
+Worked on a real estate platform with Next.js, Node.js, Supabase, and PostgreSQL, and contributed to workflows using the OpenAI API.
 
-### Research & Infrastructure
+**Backend Software Engineering Intern**, Erametric IT Services, Istanbul · Jun–Oct 2023<br>
+Developed REST APIs in C# with ASP.NET MVC and optimized SQL Server queries and stored procedures.
 
-Bachelor's thesis: Kubernetes-Based Infrastructure Automation
-and Monitoring with Argo CD.
+**B.Sc. in Computer Engineering**, Üsküdar University, Istanbul · 2021–2025
 
-Developed as a team of three, combining GitOps deployment,
-metrics collection, dashboards, and centralized logging.
+**Erasmus+ Exchange**, Lodz University of Technology, Poland · Spring 2024
 
-## Current Focus
+## Bachelor's Thesis
 
-- Reliable LLM applications and evaluation systems
-- AI infrastructure and model observability
-- Backend architecture and distributed systems
-- Cloud-native security and reliability
+**Kubernetes-Based Infrastructure Automation and Monitoring with Argo CD** · 2025
+
+A team project by three students. Git holds the desired state of a Kubernetes cluster, and Argo CD keeps the cluster in sync with it. Prometheus and Grafana provide metrics and dashboards, while Fluent Bit, Elasticsearch, and Kibana handle centralized logging.
