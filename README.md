@@ -21,7 +21,7 @@ Self-hosted observability for LLM applications: traces, latency, cost, prompt ve
 
 ### [Private LLM Platform](https://github.com/mehmetkeless00/private-llm-platform)
 
-Runs language models on infrastructure you control, from serving and retrieval to fine-tuning, GitOps deployment, and monitoring. Built on an 8 GB laptop and free Kaggle GPUs.
+Runs language models on infrastructure you control, from serving and retrieval to fine-tuning, GitOps deployment, and monitoring. Built on an 8 GB laptop and free Kaggle GPUs, with AI coding assistants used during development.
 
 - Benchmarked vLLM on a T4 GPU: AWQ quantization decoded 3.8× faster than FP16 for a single user, with accuracy within 0.5 points on 200 GSM8K questions.
 - Fine-tuned Llama 3.2 3B with QLoRA to extract JSON from property listings. Hallucinated values fell from 45% to 1.4% on 200 held-out listings, scored against rule-based labels.
