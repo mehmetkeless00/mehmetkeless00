@@ -1,32 +1,23 @@
 # Mehmet Keleş
 
-**Computer Engineer | Backend & AI Engineering**
+**Backend & AI Engineer**
 
-I build backend systems, LLM applications, and the infrastructure that runs and monitors them. My recent projects cover security monitoring, LLM observability, and self-hosted model serving. I like results that can be checked, so I publish how I measured them and where they fall short.
+I build backend systems, LLM applications, and the infrastructure that runs them. My recent projects cover LLM observability, self-hosted model serving, and security monitoring. I like results that can be checked, so I publish how I measured them and where they fall short.
 
 [Portfolio](https://mehmet-keles-portfolio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/mehmetkeless00/)
 
 ## Selected Engineering Projects
 
-### [SentinelAI MDR Lab](https://github.com/mehmetkeless00/sentinelai-mdr-lab)
-
-A security monitoring lab that follows an alert from raw log to closed incident. It normalizes ten log sources, runs detection rules, groups related alerts into incidents, and guides the analyst through triage. All data is synthetic.
-
-- 17 YAML detection rules are mapped to MITRE ATT&CK. Each alert shows the evidence that triggered it, and each correlation shows its score.
-- A repeatable evaluation on 52 labeled synthetic cases also reports false positives and the evasive variants the rules miss.
-
-**Stack:** Python, FastAPI, PostgreSQL, Next.js, TypeScript, Docker<br>
-**Links:** [Repository](https://github.com/mehmetkeless00/sentinelai-mdr-lab) · [Detection evaluation](https://github.com/mehmetkeless00/sentinelai-mdr-lab/blob/main/docs/EVALUATION.md) · [Threat model](https://github.com/mehmetkeless00/sentinelai-mdr-lab/blob/main/docs/THREAT_MODEL.md)
-
 ### [LLM Monitor](https://github.com/mehmetkeless00/llm-monitor)
 
-Self-hosted observability for LLM applications: traces, latency, cost, prompt versions, evaluations, and alerts in one place. Early release (0.1).
+Self-hosted observability for LLM applications: traces, latency, cost, prompt versions, evaluations, and alerts in one place. Early release (0.1), developed with AI coding agents.
 
-- Accepts OpenTelemetry traces over HTTP/JSON, as well as events from dependency-free TypeScript and Python SDKs.
-- Calculates cost from a versioned price table and marks models without a known price as unpriced instead of guessing.
+- **Architecture:** one Next.js app, one worker, and PostgreSQL as the only stateful service. It accepts OpenTelemetry traces over HTTP/JSON and events from dependency-free TypeScript and Python SDKs.
+- **Decision:** cost comes from dated prices, and a model without a known price is marked as unpriced instead of guessed.
+- **Result:** the overview figures are computed in 142 ms over 100,000 synthetic traces on an 8 GB laptop.
 
 **Stack:** TypeScript, Next.js, PostgreSQL, Python, OpenTelemetry, Docker<br>
-**Links:** [Repository](https://github.com/mehmetkeless00/llm-monitor) · [Architecture](https://github.com/mehmetkeless00/llm-monitor/blob/main/docs/ARCHITECTURE.md) · [Test report](https://github.com/mehmetkeless00/llm-monitor/blob/main/docs/TEST_REPORT.md)
+**Links:** [Repository](https://github.com/mehmetkeless00/llm-monitor) · [Case study](https://mehmet-keles-portfolio.vercel.app/projects/llm-monitor) · [Architecture](https://github.com/mehmetkeless00/llm-monitor/blob/main/docs/ARCHITECTURE.md)
 
 ### [Private LLM Platform](https://github.com/mehmetkeless00/private-llm-platform)
 
@@ -38,11 +29,22 @@ Runs language models on infrastructure you control, from serving and retrieval t
 **Stack:** Python, FastAPI, vLLM, Ollama, Qdrant, Kubernetes, Helm, Argo CD, Prometheus, Grafana<br>
 **Links:** [Repository](https://github.com/mehmetkeless00/private-llm-platform) · [Case study](https://mehmet-keles-portfolio.vercel.app/projects/private-llm-platform) · [Demo walkthrough](https://github.com/mehmetkeless00/private-llm-platform/blob/main/DEMO.md)
 
+### [SentinelAI MDR Lab](https://github.com/mehmetkeless00/sentinelai-mdr-lab)
+
+A security monitoring lab that follows a log record from raw event to closed incident. All data is synthetic, and most of the code was written with an AI coding assistant.
+
+- **Architecture:** a FastAPI backend normalizes ten log sources and runs 17 YAML detection rules mapped to MITRE ATT&CK. An event and its job share one PostgreSQL transaction, so no event is stored without its detection job.
+- **Decision:** alerts are linked by a fixed, visible score, so an analyst can see why. The optional local model only writes text and cannot close an alert.
+- **Result:** on 52 labeled synthetic cases the rules found every typical attack and none of the evasive variants, at 67% precision. The evaluation names the blind spots.
+
+**Stack:** Python, FastAPI, PostgreSQL, Next.js, TypeScript, Docker<br>
+**Links:** [Repository](https://github.com/mehmetkeless00/sentinelai-mdr-lab) · [Case study](https://mehmet-keles-portfolio.vercel.app/projects/sentinelai-mdr-lab) · [Detection evaluation](https://github.com/mehmetkeless00/sentinelai-mdr-lab/blob/main/docs/EVALUATION.md)
+
 ### [ApplyPilot AI](https://github.com/mehmetkeless00/applypilot-ai)
 
 Compares a resume with a job posting, explains the gaps, and suggests improvements. Available in English and Turkish.
 
-- Validates every model response against a schema, then drops suggestions that add dates, metrics, or names missing from the original resume. Row-level security isolates each user's data.
+- Validates every model response against a schema. A rule-based check then drops suggestions when it finds dates, metrics, or names that the resume does not support. Row-level security isolates each user's data.
 - Evaluated matching on 550 pairs of synthetic resumes and real job listings. The labels were generated by an LLM and not reviewed by people, so the scores show agreement with that model.
 
 A [release candidate](https://github.com/mehmetkeless00/applypilot-ai/pull/1) with stronger usage-quota and billing reliability is open and not yet merged. Its newer matching engine is an offline experiment and is not used in the live app.
